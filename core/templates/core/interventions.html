@@ -1,0 +1,74 @@
+{% extends 'core/base.html' %}
+{% load i18n static %}
+
+{% block title %}Nos actions - WOCA{% endblock %}
+
+{% block content %}
+
+<!-- Hero section avec image de fond (tu peux changer l'image) -->
+<section class="about-hero" style="background-image: url('{% static 'images/climate_action_group.jpg' %}');">
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-container">
+        <h1 class="about-hero-title">{% trans "Nos actions" %}</h1>
+        <p class="about-hero-subtitle">
+            {% trans "Des initiatives concrètes pour l’autonomisation des femmes et la justice climatique" %}
+        </p>
+    </div>
+</section>
+
+<!-- Contenu principal -->
+<section class="about-main">
+    <div class="about-card">
+        <h2 class="card-title">{% trans "Nos domaines d’intervention" %}</h2>
+        <p class="card-text">
+            {% trans "WOCA agit à travers l’action communautaire, le plaidoyer politique et le renforcement de capacités pour répondre aux défis du changement climatique et de la résilience des communautés." %}
+        </p>
+
+        <!-- Grille des actions principales -->
+        <div class="values-grid">
+            <!-- Action 1 -->
+            <div class="value-item">
+                <span class="material-icons value-icon">groups</span>
+                <h3>{% trans "Sensibilisation et éducation climatique" %}</h3>
+                <p>{% trans "Plus de 500 jeunes sensibilisés aux enjeux climatiques à travers des ateliers, formations et campagnes communautaires." %}</p>
+            </div>
+
+            <!-- Action 2 -->
+            <div class="value-item">
+                <span class="material-icons value-icon">woman</span>
+                <h3>{% trans "Autonomisation des femmes" %}</h3>
+                <p>{% trans "Plus de 150 femmes formées et accompagnées dans des domaines économiques, agricoles et leadership." %}</p>
+            </div>
+
+            <!-- Action 3 -->
+            <div class="value-item">
+                <span class="material-icons value-icon">public</span>
+                <h3>{% trans "Actions multi-niveaux" %}</h3>
+                <p>{% trans "Interventions au niveau local, national et régional pour une approche globale et inclusive." %}</p>
+            </div>
+
+            <!-- Action 4 -->
+            <div class="value-item">
+                <span class="material-icons value-icon">eco</span>
+                <h3>{% trans "Justice climatique et plaidoyer" %}</h3>
+                <p>{% trans "Défense des droits des femmes face aux impacts du changement climatique via plaidoyer et partenariats." %}</p>
+            </div>
+
+            <!-- Action 5 -->
+            <div class="value-item">
+                <span class="material-icons value-icon">handshake</span>
+                <h3>{% trans "Renforcement de capacités" %}</h3>
+                <p>{% trans "Formations techniques, leadership féminin et résilience communautaire face aux crises climatiques." %}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA final -->
+    <div style="text-align: center; margin: 4rem 0;">
+        <a href="{% url 'contact' %}" class="cta-btn primary large">
+            {% trans "Nous rejoindre ou collaborer" %}
+        </a>
+    </div>
+</section>
+
+{% endblock %}

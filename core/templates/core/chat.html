@@ -1,0 +1,5 @@
+<div id="chat-window"></div>
+<script>
+    const chatSocket = new WebSocket('ws://' + window.location.host + '/ws/chat/');
+    chatSocket.onmessage = function(e) { document.getElementById('chat-window').innerHTML += '<p>' + e.data + '</p>'; };
+</script>

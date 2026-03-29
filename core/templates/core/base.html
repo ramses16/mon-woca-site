@@ -1,0 +1,103 @@
+{% load static %}
+{% load i18n %}
+
+<!DOCTYPE html>
+<html lang="{% get_current_language as LANGUAGE_CODE %}{{ LANGUAGE_CODE|default:'fr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WOCA - Femmes et Action Climatique{% endblock %}</title>
+   
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+   
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="page-wrapper">
+    <header>
+        <div class="header-container">
+            <a href="{% url 'home' %}" class="logo-link">
+                <img src="{% static 'images/logo.png' %}" alt="WOCA" class="logo">
+            </a>
+           
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'home' %}" class="nav-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}">{% trans "Accueil" %}</a></li>
+                    <li><a href="{% url 'about' %}" class="nav-item {% if request.resolver_match.url_name == 'about' %}active{% endif %}">{% trans "À propos" %}</a></li>
+                    <li><a href="{% url 'interventions' %}" class="nav-item {% if request.resolver_match.url_name == 'interventions' %}active{% endif %}">{% trans "Nos actions" %}</a></li>
+                    <li><a href="{% url 'news' %}" class="nav-item {% if request.resolver_match.url_name == 'news' %}active{% endif %}">{% trans "Actualités" %}</a></li>
+                    <li><a href="{% url 'partnerships' %}" class="nav-item {% if request.resolver_match.url_name == 'partnerships' %}active{% endif %}">{% trans "Partenariats" %}</a></li>
+                    <li><a href="{% url 'documentation' %}" class="nav-item {% if request.resolver_match.url_name == 'documentation' %}active{% endif %}">{% trans "Documentation" %}</a></li>  <!-- AJOUTÉ ICI -->
+                    <li><a href="{% url 'contact' %}" class="nav-item {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">{% trans "Contact" %}</a></li>
+
+                    <!-- Langues – juste FR et EN, sans drapeaux -->
+                    <li class="lang-switch">
+                        <form action="{% url 'set_language' %}" method="post" class="lang-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="language" value="fr">
+                            <button type="submit" class="lang-btn {% if LANGUAGE_CODE == 'fr' %}active{% endif %}">
+                                FR
+                            </button>
+                        </form>
+                        <form action="{% url 'set_language' %}" method="post" class="lang-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="language" value="en">
+                            <button type="submit" class="lang-btn {% if LANGUAGE_CODE == 'en' %}active{% endif %}">
+                                EN
+                            </button>
+                        </form>
+                    </li>
+
+                    <!-- Authentification -->
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'chat' %}" class="nav-item chat">{% trans "Chat" %}</a></li>
+                        <li><a href="{% url 'logout' %}" class="nav-item">{% trans "Déconnexion" %}</a></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}" class="nav-item">{% trans "Connexion" %}</a></li>
+                        <li><a href="{% url 'register' %}" class="nav-item">{% trans "Inscription" %}</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <img src="{% static 'images/logo.png' %}" alt="WOCA" class="footer-logo">
+                <p class="footer-description">
+                    {% trans "WOCA œuvre pour l’autonomisation des femmes et la justice climatique au Cameroun et en Afrique centrale." %}
+                </p>
+            </div>
+            <div class="footer-center">
+                <ul class="footer-menu">
+                    <li><a href="{% url 'home' %}">{% trans "Accueil" %}</a></li>
+                    <li><a href="{% url 'about' %}">{% trans "À propos" %}</a></li>
+                    <li><a href="{% url 'interventions' %}">{% trans "Nos actions" %}</a></li>
+                    <li><a href="{% url 'news' %}">{% trans "Actualités" %}</a></li>
+                    <li><a href="{% url 'partnerships' %}">{% trans "Partenariats" %}</a></li>
+                    <li><a href="{% url 'documentation' %}">{% trans "Documentation" %}</a></li>  <!-- AJOUTÉ ICI -->
+                    <li><a href="{% url 'contact' %}">{% trans "Contact" %}</a></li>
+                </ul>
+            </div>
+            <div class="footer-right">
+                <p class="footer-contact">
+                    {% trans "Email:" %} <a href="mailto:info@woca.org">info@woca.org</a><br>
+                    {% trans "Tél:" %} +237 691 11 84 42<br>
+                    Yaoundé, Cameroun
+                </p>
+            </div>
+            <p class="copyright">© {% now "Y" %} WOCA – Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="{% static 'js/slider.js' %}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

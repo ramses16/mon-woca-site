@@ -1,0 +1,97 @@
+{% extends 'core/base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Documentation & Ressources - WOCA" %}{% endblock %}
+
+{% block content %}
+
+<section class="about-hero" style="background-image: url('{% static 'images/documentation_hero.jpg' %}');">
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-container">
+        <h1 class="about-hero-title">{% trans "Documentation & Ressources" %}</h1>
+        <p class="about-hero-subtitle">
+            {% trans "Rapports, comptes-rendus, présentations, études et documents administratifs" %}
+        </p>
+    </div>
+</section>
+
+<section class="about-main" style="padding: 5rem 5% 7rem; background: #f8fdfa;">
+    <div class="container" style="max-width: 1240px; margin: 0 auto;">
+
+        {% if documents %}
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2.2rem 2rem;">
+                {% for doc in documents %}
+                    <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,0.07); transition: all 0.32s; border: 1px solid #d0e8d5;">
+                        
+                        <!-- Icône selon extension -->
+                        <div style="height: 170px; background: linear-gradient(135deg, #e8f5e9, #d0e8d5); display: flex; align-items: center; justify-content: center;">
+                            {% with ext=doc.file.name|lower|slice:"-4:" %}
+                                {% if ext == ".pdf" %}
+                                    <span class="material-icons" style="font-size: 7rem; color: #c62828;">picture_as_pdf</span>
+                                {% elif ext in ".png|.jpg|.jpeg" %}
+                                    <span class="material-icons" style="font-size: 7rem; color: #2e7d32;">image</span>
+                                {% elif ext in ".doc|.docx" %}
+                                    <span class="material-icons" style="font-size: 7rem; color: #1565c0;">description</span>
+                                {% elif ext in ".xls|.xlsx|.csv" %}
+                                    <span class="material-icons" style="font-size: 7rem; color: #1b5e20;">table_chart</span>
+                                {% else %}
+                                    <span class="material-icons" style="font-size: 7rem; color: #455a64;">insert_drive_file</span>
+                                {% endif %}
+                            {% endwith %}
+                        </div>
+
+                        <div style="padding: 1.8rem 1.9rem 2.2rem;">
+                            <h3 style="font-size: 1.42rem; color: #1b5e20; margin: 0 0 0.9rem; line-height: 1.38;">
+                                {{ doc.title }}
+                            </h3>
+
+                            {% if doc.description %}
+                                <p style="color: #555; font-size: 1.02rem; line-height: 1.65; margin-bottom: 1.5rem; min-height: 75px;">
+                                    {{ doc.description|truncatewords:32 }}
+                                </p>
+                            {% endif %}
+
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.2rem;">
+                                <div style="color: #666; font-size: 0.96rem;">
+                                    <span class="material-icons" style="vertical-align: middle; color: #4caf50;">calendar_today</span>
+                                    {{ doc.created_at|date:"d F Y" }}
+                                </div>
+
+                                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                    {% with ext=doc.file.name|lower|slice:"-4:" %}
+                                        <a href="{{ doc.file.url }}" target="_blank" class="cta-btn primary" style="padding: 0.85rem 1.9rem;">
+                                            {% if ext in ".pdf|.png|.jpg|.jpeg" %}{% trans "Ouvrir" %}{% else %}{% trans "Voir" %}{% endif %}
+                                        </a>
+                                    {% endwith %}
+
+                                    <a href="{{ doc.file.url }}" download class="cta-btn" style="background: #388e3c; color: white; padding: 0.85rem 1.9rem;">
+                                        {% trans "Télécharger" %}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if is_paginated %}
+                <div style="text-align: center; margin-top: 4rem;">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}" style="margin: 0 1rem; color: #2e7d32;">← Précédent</a>
+                    {% endif %}
+                    <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}" style="margin: 0 1rem; color: #2e7d32;">Suivant →</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+        {% else %}
+            <p style="text-align: center; padding: 6rem 0; color: #666; font-size: 1.3rem;">
+                {% trans "Aucun document disponible pour le moment." %}
+            </p>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

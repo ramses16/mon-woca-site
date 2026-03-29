@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Déconnexion - WOCA" %}{% endblock %}
+
+{% block content %}
+<section class="about-main" style="padding: 8rem 5% 10rem; background: #f8fdfa;">
+    <div class="container" style="max-width: 500px; margin: 0 auto; text-align: center;">
+        <h1 class="about-hero-title" style="color: #1b5e20; margin-bottom: 1.5rem;">
+            {% trans "Voulez-vous vraiment vous déconnecter ?" %}
+        </h1>
+
+        <p style="font-size: 1.2rem; color: #444; margin-bottom: 2.5rem;">
+            {% trans "Vous serez redirigé vers la page d'accueil après déconnexion." %}
+        </p>
+
+        <form method="post" style="display: flex; gap: 1.5rem; justify-content: center;">
+            {% csrf_token %}
+            <button type="submit" class="cta-btn primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                {% trans "Oui, me déconnecter" %}
+            </button>
+            <a href="{% url 'home' %}" class="cta-btn secondary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                {% trans "Non, rester connecté" %}
+            </a>
+        </form>
+    </div>
+</section>
+{% endblock %}

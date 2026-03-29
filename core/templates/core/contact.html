@@ -1,0 +1,224 @@
+{% extends 'core/base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Contact - WOCA" %}{% endblock %}
+
+{% block content %}
+
+<!-- Hero section -->
+<section class="about-hero" style="background-image: url('{% static 'images/contact-hero.jpg' %}'); background-size: cover; background-position: center;">
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-container">
+        <h1 class="about-hero-title">{% trans "Contactez-nous" %}</h1>
+        <p class="about-hero-subtitle">
+            {% trans "Nous sommes à votre écoute pour toute question, collaboration ou suggestion" %}
+        </p>
+    </div>
+</section>
+
+<!-- Section contact -->
+<section class="about-main" style="padding: 5rem 5% 6rem;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto;">
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+            
+            <!-- Colonne gauche - Informations de contact -->
+            <div>
+                <h2 style="color: #1b5e20; font-size: 2rem; margin-bottom: 1.5rem;">{% trans "Nos Coordonnées" %}</h2>
+                <p style="color: #555; margin-bottom: 2rem; line-height: 1.6;">
+                    {% trans "N'hésitez pas à nous contacter via les moyens ci-dessous. Nous vous répondrons dans les plus brefs délais." %}
+                </p>
+
+                <!-- Adresse -->
+                <div style="margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1rem;">
+                    <div style="background: #e8f5e9; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-icons" style="color: #2e7d32;">location_on</span>
+                    </div>
+                    <div>
+                        <h3 style="color: #1b5e20; margin-bottom: 0.5rem;">{% trans "Adresse" %}</h3>
+                        <p style="color: #555; margin: 0;">{% trans "Yaoundé, Cameroun" %}<br>{% trans "Quartier Mvog-Mbi, Rue 1234" %}</p>
+                    </div>
+                </div>
+
+                <!-- Téléphone -->
+                <div style="margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1rem;">
+                    <div style="background: #e8f5e9; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-icons" style="color: #2e7d32;">phone</span>
+                    </div>
+                    <div>
+                        <h3 style="color: #1b5e20; margin-bottom: 0.5rem;">{% trans "Téléphone" %}</h3>
+                        <p style="color: #555; margin: 0;">
+                            <a href="tel:+237691118442" style="color: #2e7d32; text-decoration: none; font-weight: 500;">+237 691 11 84 42</a><br>
+                            <a href="tel:+237698765432" style="color: #2e7d32; text-decoration: none; font-weight: 500;">+237 698 76 54 32</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- WhatsApp -->
+                <div style="margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1rem;">
+                    <div style="background: #e8f5e9; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-icons" style="color: #2e7d32;">chat</span>
+                    </div>
+                    <div>
+                        <h3 style="color: #1b5e20; margin-bottom: 0.5rem;">{% trans "WhatsApp" %}</h3>
+                        <p style="color: #555; margin: 0;">
+                            <a href="https://wa.me/237691118442" target="_blank" style="color: #25D366; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 5px;">
+                                <span>💬</span> +237 691 11 84 42
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div style="margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1rem;">
+                    <div style="background: #e8f5e9; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-icons" style="color: #2e7d32;">email</span>
+                    </div>
+                    <div>
+                        <h3 style="color: #1b5e20; margin-bottom: 0.5rem;">{% trans "Email" %}</h3>
+                        <p style="color: #555; margin: 0;">
+                            <a href="mailto:contact@woca.org" style="color: #2e7d32; text-decoration: none; font-weight: 500;">contact@woca.org</a><br>
+                            <a href="mailto:partenariat@woca.org" style="color: #2e7d32; text-decoration: none; font-weight: 500;">partenariat@woca.org</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Réseaux sociaux -->
+                <div style="margin-top: 2rem;">
+                    <h3 style="color: #1b5e20; margin-bottom: 1rem;">{% trans "Suivez-nous" %}</h3>
+                    <div style="display: flex; gap: 1rem;">
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/woca" target="_blank" rel="noopener noreferrer" 
+                           style="background: #1877f2; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.3s;"
+                           onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                            <span style="font-size: 1.5rem;">📘</span>
+                        </a>
+                        
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/woca" target="_blank" rel="noopener noreferrer" 
+                           style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.3s;"
+                           onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                            <span style="font-size: 1.5rem;">📷</span>
+                        </a>
+                        
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/company/woca" target="_blank" rel="noopener noreferrer" 
+                           style="background: #0a66c2; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.3s;"
+                           onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                            <span style="font-size: 1.5rem;">🔗</span>
+                        </a>
+                        
+                        <!-- Twitter/X -->
+                        <a href="https://twitter.com/woca" target="_blank" rel="noopener noreferrer" 
+                           style="background: #000000; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.3s;"
+                           onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                            <span style="font-size: 1.5rem;">𝕏</span>
+                        </a>
+                        
+                        <!-- YouTube -->
+                        <a href="https://www.youtube.com/c/woca" target="_blank" rel="noopener noreferrer" 
+                           style="background: #ff0000; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.3s;"
+                           onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                            <span style="font-size: 1.5rem;">▶️</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colonne droite - Formulaire de contact -->
+            <div style="background: #f9f9f9; padding: 2rem; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                <h2 style="color: #1b5e20; font-size: 1.8rem; margin-bottom: 1.5rem;">{% trans "Envoyez-nous un message" %}</h2>
+                
+                <form method="post" action="{% url 'contact' %}">
+                    {% csrf_token %}
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="name" style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 500;">{% trans "Nom complet" %} *</label>
+                        <input type="text" id="name" name="name" required 
+                               style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;"
+                               onfocus="this.style.borderColor='#2e7d32'" onblur="this.style.borderColor='#ddd'">
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="email" style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 500;">{% trans "Email" %} *</label>
+                        <input type="email" id="email" name="email" required 
+                               style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;"
+                               onfocus="this.style.borderColor='#2e7d32'" onblur="this.style.borderColor='#ddd'">
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="phone" style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 500;">{% trans "Téléphone" %}</label>
+                        <input type="tel" id="phone" name="phone" 
+                               style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;"
+                               onfocus="this.style.borderColor='#2e7d32'" onblur="this.style.borderColor='#ddd'">
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="subject" style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 500;">{% trans "Sujet" %} *</label>
+                        <select id="subject" name="subject" required 
+                                style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem;">
+                            <option value="">{% trans "Choisissez un sujet" %}</option>
+                            <option value="general">{% trans "Information générale" %}</option>
+                            <option value="partnership">{% trans "Demande de partenariat" %}</option>
+                            <option value="support">{% trans "Soutien / Don" %}</option>
+                            <option value="volunteer">{% trans "Bénévolat" %}</option>
+                            <option value="event">{% trans "Événement" %}</option>
+                            <option value="other">{% trans "Autre" %}</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="message" style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 500;">{% trans "Message" %} *</label>
+                        <textarea id="message" name="message" rows="5" required 
+                                  style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; resize: vertical; transition: border-color 0.3s;"
+                                  onfocus="this.style.borderColor='#2e7d32'" onblur="this.style.borderColor='#ddd'"></textarea>
+                    </div>
+                    
+                    <button type="submit" 
+                            style="width: 100%; background-color: #2e7d32; color: white; padding: 1rem; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 0.3s;"
+                            onmouseover="this.style.backgroundColor='#1b5e20'" onmouseout="this.style.backgroundColor='#2e7d32'">
+                        {% trans "Envoyer le message" %} →
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Carte Google Maps -->
+        <div style="margin-top: 4rem;">
+            <h3 style="color: #1b5e20; margin-bottom: 1rem; text-align: center;">{% trans "Notre emplacement" %}</h3>
+            <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d254196.61407849622!2d11.45360026964884!3d3.869377399105542!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x108bcf7e1b06de35%3A0x5f0431788d56af1d!2sYaound%C3%A9%2C%20Cameroun!5e0!3m2!1sfr!2s!4v1700000000000!5m2!1sfr!2s" 
+                    width="100%" 
+                    height="400" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Horaires d'ouverture -->
+        <div style="margin-top: 3rem; background: #e8f5e9; border-radius: 20px; padding: 2rem; text-align: center;">
+            <h3 style="color: #1b5e20; margin-bottom: 1rem;">{% trans "Horaires d'ouverture" %}</h3>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <div>
+                    <p style="color: #2e7d32; font-weight: 600;">{% trans "Lundi - Vendredi" %}</p>
+                    <p style="color: #555;">8h30 - 17h00</p>
+                </div>
+                <div>
+                    <p style="color: #2e7d32; font-weight: 600;">{% trans "Samedi" %}</p>
+                    <p style="color: #555;">9h00 - 13h00</p>
+                </div>
+                <div>
+                    <p style="color: #2e7d32; font-weight: 600;">{% trans "Dimanche" %}</p>
+                    <p style="color: #555;">{% trans "Fermé" %}</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends 'core/base.html' %}
+{% load i18n static countries %}
+
+{% block title %}{% trans "Inscription - WOCA" %}{% endblock %}
+
+{% block content %}
+<section style="padding: 6rem 5% 8rem; background: #f8fdfa; min-height: 100vh;">
+    <div class="container" style="max-width: 520px; margin: 0 auto;">
+        
+        <h1 style="text-align: center; color: #1b5e20; margin-bottom: 2.5rem; font-size: 2.2rem; font-weight: 700;">
+            {% trans "Inscription" %}
+        </h1>
+
+        {% if messages %}
+            <div style="margin-bottom: 2rem;">
+                {% for message in messages %}
+                    <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %}"
+                         style="padding: 1rem 1.2rem; border-radius: 8px; margin-bottom: 1rem; font-size: 1.02rem;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post" 
+              style="background: white; padding: 2.8rem; border-radius: 16px; 
+                     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);">
+
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <!-- Nom d'utilisateur -->
+            <div style="margin-bottom: 1.8rem;">
+                <label for="{{ form.username.id_for_label }}" 
+                       style="display: block; margin-bottom: 0.6rem; font-weight: 600; color: #1b5e20; font-size: 1.02rem;">
+                    {% trans "Nom d'utilisateur" %} *
+                </label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <!-- Prénom + Nom -->
+            <div style="margin-bottom: 1.8rem; display: flex; gap: 1.2rem;">
+                <div style="flex: 1;">
+                    <label for="{{ form.first_name.id_for_label }}" 
+                           style="display: block; margin-bottom: 0.6rem; font-weight: 600; color: #1b5e20; font-size: 1.02rem;">
+                        {% trans "Prénom" %} *
+                    </label>
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+                <div style="flex: 1;">
+                    <label for="{{ form.last_name.id_for_label }}" 
+                           style="display: block; margin-bottom: 0.6rem; font-weight: 600; color: #1b5e20; font-size: 1.02rem;">
+                        {% trans "Nom" %} *
+                    </label>
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div style="margin-bottom: 1.8rem;">
+                <label for="{{ form.email.id_for_label }}" 
+                       style="display: block; margin-bottom: 0.6rem; font-weight: 600; color: #1b5e20; font-size: 1.02rem;">
+                    {% trans "Adresse email" %} *
+                </label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <!-- Pays + Téléphone -->
+            <div style="margin-bottom: 1.8rem; display: flex; gap: 1.2rem;">
+                <div style="flex: 1;">
+                    <label for="{{ form.country.id_for_label }}" 
+                           style="display: block; margin-bottom: 0.6rem; font-weight: 600; color: #1b5e20; font-size: 1.02rem;">
+                        {% trans "Pays" %} *
+                    </label>
+                    {{ form.country }}
+                    {{ form.country.errors }}
+                </div>
+                <div style="flex: 1;">
+                    <label for="{{ form.phone.id_for_label }}" 
+                           style="display: block; margin-bottom: 0.6rem; font-weight: 600; color: #1b5e20; font-size: 1.02rem;">
+                        {% trans "Téléphone" %} *
+                    </label>
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+            </div>
+
+            <!-- Organisation -->
+            <div style="margin-bottom: 1.8rem;">
+                <label for="{{ form.organization.id_for_label }}" 
+                       style="display: block; margin-bottom: 0.6rem; font-weight: 600; color: #1b5e20; font-size: 1.02rem;">
+                    {% trans "Organisation / Institution" %}
+                    <span style="font-weight: 400; color: #666;"> (facultatif)</span>
+                </label>
+                {{ form.organization }}
+                {{ form.organization.errors }}
+            </div>
+
+            <!-- Mot de passe -->
+            <div style="margin-bottom: 1.8rem;">
+                <label for="{{ form.password1.id_for_label }}" 
+                       style="display: block; margin-bottom: 0.6rem; font-weight: 600; color: #1b5e20; font-size: 1.02rem;">
+                    {% trans "Mot de passe" %} *
+                </label>
+                {{ form.password1 }}
+                {{ form.password1.errors }}
+            </div>
+
+            <!-- Confirmation mot de passe -->
+            <div style="margin-bottom: 2.2rem;">
+                <label for="{{ form.password2.id_for_label }}" 
+                       style="display: block; margin-bottom: 0.6rem; font-weight: 600; color: #1b5e20; font-size: 1.02rem;">
+                    {% trans "Confirmation du mot de passe" %} *
+                </label>
+                {{ form.password2 }}
+                {{ form.password2.errors }}
+            </div>
+
+            <!-- Bouton S'inscrire -->
+            <button type="submit" 
+                    style="width: 100%; padding: 1.15rem; font-size: 1.18rem; font-weight: 600; 
+                           background: linear-gradient(135deg, #4caf50, #45a049); 
+                           color: white; border: none; border-radius: 10px; 
+                           cursor: pointer; transition: all 0.3s ease;">
+                {% trans "S'inscrire" %}
+            </button>
+        </form>
+
+        <p style="text-align: center; margin-top: 2rem; font-size: 1.05rem; color: #555;">
+            {% trans "Déjà un compte ?" %}
+            <a href="{% url 'login' %}" 
+               style="color: #4caf50; font-weight: 600; text-decoration: none;">
+                {% trans "Connectez-vous ici" %}
+            </a>
+        </p>
+    </div>
+</section>
+{% endblock %}

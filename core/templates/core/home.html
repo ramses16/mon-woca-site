@@ -1,0 +1,81 @@
+{% extends 'core/base.html' %}
+{% load i18n static %}
+
+{% block content %}
+
+<!-- Bannière slider avec images corrigées + contenu parfaitement centré -->
+<section class="hero-banner">
+    <div class="hero-overlay"></div>
+    <div id="hero-slider">
+        <!-- Image 1 -->
+        <div class="slide" style="background-image: url('{% static 'images/femme_woca3.png' %}');"></div>
+        <!-- Image 2 -->
+        <div class="slide" style="background-image: url('{% static 'images/femme_woca4.png' %}');"></div>
+        <!-- Image 3 -->
+        <div class="slide" style="background-image: url('{% static 'images/femme_woca5.png' %}');"></div>
+        <!-- Image 4 -->
+        <div class="slide" style="background-image: url('{% static 'images/femme_woca2.png' %}');"></div>
+        <!-- Image 1 -->
+        <div class="slide" style="background-image: url('{% static 'images/femme_woca6.png' %}');"></div>
+        <!-- Image 2 -->
+        <div class="slide" style="background-image: url('{% static 'images/femme_woca7.png' %}');"></div>
+        <!-- Image 3 -->
+        <div class="slide" style="background-image: url('{% static 'images/femme_woca8.png' %}');"></div>
+        <!-- Image 4 -->
+        <div class="slide" style="background-image: url('{% static 'images/femme_woca9.png' %}');"></div>
+    </div>
+
+    <!-- Contenu texte + boutons -->
+    <div class="hero-content">
+        <h1 class="hero-title">
+            {% trans "Agir ensemble pour la planète et pour les femmes" %}
+        </h1>
+        <p class="hero-subtitle">
+            {% trans "WOCA œuvre pour l’autonomisation des femmes et la justice climatique au Cameroun et en Afrique centrale." %}
+        </p>
+
+        <!-- Boutons CTA – bien visibles et centrés -->
+        <div class="hero-cta">
+            <a href="{% url 'register' %}" class="cta-btn primary">
+                {% trans "Rejoindre WOCA" %}
+            </a>
+            <a href="{% url 'interventions' %}" class="cta-btn secondary">
+                {% trans "Découvrir nos actions" %}
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Bouton "Qui sommes-nous ?" cliquable vers À propos -->
+<section class="about-link-section">
+    <div class="container">
+        <a href="{% url 'about' %}" class="about-btn">
+            {% trans "Qui sommes-nous ?" %}
+        </a>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-cards">
+            <div class="card">
+                <span class="material-icons card-icon">groups</span>
+                <div class="card-number">+500</div>
+                <p class="card-text">{% trans "jeunes sensibilisés aux enjeux climatiques" %}</p>
+            </div>
+            <div class="card">
+                <span class="material-icons card-icon">woman</span>
+                <div class="card-number">+150</div>
+                <p class="card-text">{% trans "femmes formées et accompagnées" %}</p>
+            </div>
+            <div class="card">
+                <span class="material-icons card-icon">public</span>
+                <div class="card-number">3</div>
+                <p class="card-text">{% trans "niveaux d’action (local, national, régional)" %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

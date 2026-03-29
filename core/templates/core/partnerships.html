@@ -1,0 +1,135 @@
+{% extends 'core/base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Partenariats - WOCA" %}{% endblock %}
+
+{% block content %}
+
+<!-- Hero section -->
+<section class="about-hero" style="background-image: url('{% static 'images/partnerships.png' %}'); background-size: cover; background-position: center;">
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-container">
+        <h1 class="about-hero-title">{% trans "Nos Partenaires" %}</h1>
+        <p class="about-hero-subtitle">
+            {% trans "Ensemble, nous construisons un avenir durable pour les femmes et le climat" %}
+        </p>
+    </div>
+</section>
+
+<!-- Section partenaire -->
+<section class="about-main" style="padding: 5rem 5% 6rem;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto;">
+        
+        <!-- Introduction -->
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 style="color: #1b5e20; font-size: 2.2rem; margin-bottom: 1rem;">{% trans "Nos Partenaires Stratégiques" %}</h2>
+            <p style="color: #555; font-size: 1.1rem; max-width: 800px; margin: 0 auto;">
+                {% trans "WOCA collabore avec des organisations nationales et internationales pour maximiser son impact sur le terrain. Découvrez nos partenaires qui partagent notre vision d'un avenir inclusif et durable." %}
+            </p>
+        </div>
+
+        <!-- Grille des partenaires -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem;">
+            
+            <!-- Plan International -->
+            <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.07); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e0e0e0;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.07)';">
+                <div style="padding: 2rem; text-align: center;">
+                    <div style="background: #f5f5f5; border-radius: 15px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                        <img src="{% static 'images/partners/plan-international-logo.png' %}" 
+                             alt="Plan International" 
+                             style="max-width: 180px; height: auto;"
+                             onerror="this.src='https://via.placeholder.com/180x100?text=Plan+International'">
+                    </div>
+                    <h3 style="color: #1b5e20; font-size: 1.6rem; margin-bottom: 1rem;">Plan International</h3>
+                    <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">
+                        {% trans "Partenaire mondial pour les droits des enfants et l'égalité des filles. Collaboration sur des projets d'autonomisation des jeunes filles et de leadership féminin." %}
+                    </p>
+                    <a href="https://plan-international.org/" target="_blank" rel="noopener noreferrer" 
+                       style="display: inline-flex; align-items: center; gap: 8px; background-color: #2e7d32; color: white; padding: 0.8rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 500; transition: background-color 0.3s;"
+                       onmouseover="this.style.backgroundColor='#1b5e20'" onmouseout="this.style.backgroundColor='#2e7d32'">
+                        {% trans "Visiter le site" %} →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Greensol -->
+            <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.07); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e0e0e0;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.07)';">
+                <div style="padding: 2rem; text-align: center;">
+                    <div style="background: #f5f5f5; border-radius: 15px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                        <img src="{% static 'images/partners/greensol-logo.png' %}" 
+                             alt="Greensol" 
+                             style="max-width: 180px; height: auto;"
+                             onerror="this.src='https://via.placeholder.com/180x100?text=Greensol'">
+                    </div>
+                    <h3 style="color: #1b5e20; font-size: 1.6rem; margin-bottom: 1rem;">Greensol</h3>
+                    <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">
+                        {% trans "Organisation spécialisée dans les énergies renouvelables et le développement durable. Partenariat pour des projets d'énergie solaire et de transition écologique." %}
+                    </p>
+                    <a href="https://greensol.org/" target="_blank" rel="noopener noreferrer" 
+                       style="display: inline-flex; align-items: center; gap: 8px; background-color: #2e7d32; color: white; padding: 0.8rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 500; transition: background-color 0.3s;"
+                       onmouseover="this.style.backgroundColor='#1b5e20'" onmouseout="this.style.backgroundColor='#2e7d32'">
+                        {% trans "Visiter le site" %} →
+                    </a>
+                </div>
+            </div>
+
+            <!-- CMPJ de Yaoundé 6 -->
+            <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.07); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e0e0e0;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.07)';">
+                <div style="padding: 2rem; text-align: center;">
+                    <div style="background: #f5f5f5; border-radius: 15px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                        <img src="{% static 'images/partners/cmpj-logo.jpg' %}" 
+                             alt="CMPJ Yaoundé 6" 
+                             style="max-width: 180px; height: auto;"
+                             onerror="this.src='https://via.placeholder.com/180x100?text=CMPJ+Yaoundé+6'">
+                    </div>
+                    <h3 style="color: #1b5e20; font-size: 1.6rem; margin-bottom: 1rem;">CMPJ de Yaoundé 6</h3>
+                    <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">
+                        {% trans "Centre Multifonctionnel de Promotion des Jeunes de Yaoundé 6. Collaboration pour la formation des jeunes et l'insertion professionnelle." %}
+                    </p>
+                    <a href="#" target="_blank" rel="noopener noreferrer" 
+                       style="display: inline-flex; align-items: center; gap: 8px; background-color: #2e7d32; color: white; padding: 0.8rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 500; transition: background-color 0.3s;"
+                       onmouseover="this.style.backgroundColor='#1b5e20'" onmouseout="this.style.backgroundColor='#2e7d32'">
+                        {% trans "En savoir plus" %} →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Ambassade de Guinée Équatoriale -->
+            <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.07); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e0e0e0;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.07)';">
+                <div style="padding: 2rem; text-align: center;">
+                    <div style="background: #f5f5f5; border-radius: 15px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                        <img src="{% static 'images/partners/equatorial-guinea-logo.jpg' %}" 
+                             alt="Ambassade de Guinée Équatoriale" 
+                             style="max-width: 180px; height: auto;"
+                             onerror="this.src='https://via.placeholder.com/180x100?text=Ambassade+Guinée+Équatoriale'">
+                    </div>
+                    <h3 style="color: #1b5e20; font-size: 1.6rem; margin-bottom: 1rem;">Ambassade de Guinée Équatoriale</h3>
+                    <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">
+                        {% trans "Représentation diplomatique en République du Cameroun. Soutien aux initiatives régionales de coopération et de développement durable." %}
+                    </p>
+                    <a href="https://www.embassyofequatorialguinea.cm/" target="_blank" rel="noopener noreferrer" 
+                       style="display: inline-flex; align-items: center; gap: 8px; background-color: #2e7d32; color: white; padding: 0.8rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 500; transition: background-color 0.3s;"
+                       onmouseover="this.style.backgroundColor='#1b5e20'" onmouseout="this.style.backgroundColor='#2e7d32'">
+                        {% trans "Visiter le site" %} →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Appel à partenariat -->
+        <div style="margin-top: 5rem; background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-radius: 30px; padding: 3rem; text-align: center;">
+            <h3 style="color: #1b5e20; font-size: 1.8rem; margin-bottom: 1rem;">{% trans "Devenez Partenaire" %}</h3>
+            <p style="color: #2e7d32; font-size: 1.1rem; max-width: 700px; margin: 0 auto 2rem;">
+                {% trans "Vous souhaitez collaborer avec WOCA ? Rejoignez-nous pour construire ensemble un avenir durable pour les femmes et le climat." %}
+            </p>
+            <a href="{% url 'contact' %}" 
+               style="display: inline-block; background-color: #2e7d32; color: white; padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: background-color 0.3s;"
+               onmouseover="this.style.backgroundColor='#1b5e20'" onmouseout="this.style.backgroundColor='#2e7d32'">
+                {% trans "Nous contacter" %} →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

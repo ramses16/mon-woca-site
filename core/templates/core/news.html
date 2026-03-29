@@ -1,0 +1,107 @@
+{% extends 'core/base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Actualités - WOCA" %}{% endblock %}
+
+{% block content %}
+
+<!-- Hero section (réutilise tes classes existantes) -->
+<section class="about-hero" style="background-image: url('{% static 'images/news_hero.jpg' %}');">
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-container">
+        <h1 class="about-hero-title">{% trans "Actualités" %}</h1>
+        <p class="about-hero-subtitle">
+            {% trans "Les dernières actions, événements et avancées de WOCA pour les femmes et le climat" %}
+        </p>
+    </div>
+</section>
+
+<!-- Liste des actualités – style proche WordPress -->
+<section class="about-main" style="padding: 5rem 5% 6rem;">
+    <div class="container" style="max-width: 1100px; margin: 0 auto;">
+        {% if news_list %}
+            <div class="news-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2.5rem;">
+                {% for news in news_list %}
+                    <article class="news-card" style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.07); transition: transform 0.4s; border: 1px solid #c8e6c9;">
+                        
+                        <!-- Image cliquable -->
+                        <a href="{% url 'news_detail' news.slug %}" style="display: block;">
+                            {% if news.image %}
+                                <img src="{{ news.image.url }}" alt="{{ news.title }}" style="width: 100%; height: 240px; object-fit: cover;">
+                            {% else %}
+                                <div style="height: 240px; background: #e8f5e9; display: flex; align-items: center; justify-content: center;">
+                                    <span class="material-icons" style="font-size: 5.5rem; color: #66bb6a;">article</span>
+                                </div>
+                            {% endif %}
+                        </a>
+
+                        <div style="padding: 1.8rem 1.8rem 2.2rem;">
+                            <!-- Titre cliquable -->
+                            <h3 style="font-size: 1.55rem; color: #1b5e20; margin: 0 0 0.9rem; line-height: 1.35; font-weight: 700;">
+                                <a href="{% url 'news_detail' news.slug %}" style="color: inherit; text-decoration: none;">
+                                    {{ news.title }}
+                                </a>
+                            </h3>
+
+                            <!-- Meta (date + auteur) -->
+                            <div style="color: #555; font-size: 0.95rem; margin-bottom: 1.1rem; display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;">
+                                <span>
+                                    <span class="material-icons" style="font-size: 1.1rem; vertical-align: middle; color: #4caf50;">calendar_today</span>
+                                    {{ news.created_at|date:"d F Y" }}
+                                </span>
+                                {% if news.author %}
+                                    <span>
+                                        <span class="material-icons" style="font-size: 1.1rem; vertical-align: middle; color: #4caf50;">person</span>
+                                        {{ news.author.get_full_name|default:news.author.username }}
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <!-- Extrait -->
+                            <p style="color: #444; line-height: 1.65; margin-bottom: 1.6rem; font-size: 1.05rem;">
+                                {{ news.content|striptags|truncatewords:38 }}
+                            </p>
+
+                            <!-- Bouton "En savoir plus" – réutilise ta classe cta-btn primary -->
+                            <a href="{% url 'news_detail' news.slug %}" class="cta-btn primary" style="font-size: 1.05rem; padding: 0.9rem 2rem; min-width: auto;">
+                                {% trans "En savoir plus" %} →
+                            </a>
+                        </div>
+                    </article>
+                {% empty %}
+                    <p style="grid-column: 1 / -1; text-align: center; font-size: 1.4rem; color: #666; padding: 5rem 0;">
+                        {% trans "Aucune actualité publiée pour le moment." %}
+                    </p>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination – style simple et cohérent avec ton site -->
+            {% if is_paginated %}
+                <div style="text-align: center; margin-top: 4rem; font-size: 1.1rem;">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}" style="margin: 0 1.2rem; color: #2e7d32; font-weight: 600; text-decoration: none;">
+                            ← {% trans "Précédent" %}
+                        </a>
+                    {% endif %}
+                    
+                    <span style="color: #1a3c34; font-weight: 500; margin: 0 1.5rem;">
+                        Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}
+                    </span>
+                    
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}" style="margin: 0 1.2rem; color: #2e7d32; font-weight: 600; text-decoration: none;">
+                            {% trans "Suivant" %} →
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+        {% else %}
+            <p style="text-align: center; font-size: 1.4rem; color: #666; padding: 6rem 0;">
+                {% trans "Aucune actualité publiée pour le moment." %}
+            </p>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

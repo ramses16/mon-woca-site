@@ -1,0 +1,109 @@
+{% extends 'core/base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "À propos de WOCA" %}{% endblock %}
+
+{% block content %}
+
+<!-- Hero avec image de fond -->
+<section class="about-hero" style="background-image: url('{% static 'images/abaout.jpg' %}');">
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-container">
+        <h1 class="about-hero-title">
+            {% trans "À propos de WOCA" %}
+        </h1>
+        <p class="about-hero-subtitle">
+            {% trans "Women and Climate Action – Leadership féminin et justice climatique" %}
+        </p>
+    </div>
+</section>
+
+<!-- Contenu principal -->
+<section class="about-main">
+    <div class="container">
+        <!-- Vision -->
+        <div class="about-card">
+            <h2 class="card-title">{% trans "Notre vision" %}</h2>
+            <p class="card-text">
+                {% trans "Un monde où les femmes et les jeunes, en Afrique centrale et au-delà, sont des acteurs clés de la résilience climatique, de la paix environnementale et du développement durable." %}
+            </p>
+        </div>
+
+        <!-- Mission -->
+        <div class="about-card">
+            <h2 class="card-title">{% trans "Notre mission" %}</h2>
+            <p class="card-text">
+                {% trans "Promouvoir l’autonomisation économique, sociale et politique des femmes et des filles, renforcer leurs capacités d’adaptation et de résilience face aux changements climatiques, et intégrer de manière systématique l’approche genre dans les politiques publiques liées au climat." %}
+            </p>
+        </div>
+
+        <!-- Valeurs -->
+        <div class="about-card">
+            <h2 class="card-title">{% trans "Nos valeurs fondamentales" %}</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <span class="material-icons value-icon">star</span>
+                    <h3>{% trans "Leadership féminin" %}</h3>
+                    <p>{% trans "Nous croyons au pouvoir des femmes comme leaders du changement climatique." %}</p>
+                </div>
+                <div class="value-item">
+                    <span class="material-icons value-icon">balance</span>
+                    <h3>{% trans "Justice climatique" %}</h3>
+                    <p>{% trans "Une action climatique qui répare les inégalités et protège les plus vulnérables." %}</p>
+                </div>
+                <div class="value-item">
+                    <span class="material-icons value-icon">groups</span>
+                    <h3>{% trans "Inclusion et équité" %}</h3>
+                    <p>{% trans "Toutes les voix comptent, en particulier celles des femmes et des jeunes ruraux." %}</p>
+                </div>
+                <div class="value-item">
+                    <span class="material-icons value-icon">eco</span>
+                    <h3>{% trans "Engagement communautaire" %}</h3>
+                    <p>{% trans "Des solutions locales, portées par les communautés elles-mêmes." %}</p>
+                </div>
+                <div class="value-item">
+                    <span class="material-icons value-icon">lightbulb</span>
+                    <h3>{% trans "Résilience et innovation" %}</h3>
+                    <p>{% trans "Innover pour s’adapter et construire un avenir durable." %}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chiffres clés – comme sur l'accueil -->
+        <div class="stats-section">
+            <h2 class="stats-title">{% trans "Quelques chiffres clés" %}</h2>
+            <div class="stats-cards">
+                <div class="card">
+                    <span class="material-icons card-icon">{{ stats.young_sensitized.icon|default:'groups' }}</span>
+                    <div class="card-number">+{{ stats.young_sensitized.value|default:500 }}</div>
+                    <p class="card-text">{{ stats.young_sensitized.description|default:"jeunes sensibilisés aux enjeux climatiques" }}</p>
+                </div>
+                <div class="card">
+                    <span class="material-icons card-icon">{{ stats.women_trained.icon|default:'woman' }}</span>
+                    <div class="card-number">+{{ stats.women_trained.value|default:150 }}</div>
+                    <p class="card-text">{{ stats.women_trained.description|default:"femmes formées et accompagnées" }}</p>
+                </div>
+                <div class="card">
+                    <span class="material-icons card-icon">{{ stats.action_levels.icon|default:'public' }}</span>
+                    <div class="card-number">{{ stats.action_levels.value|default:3 }}</div>
+                    <p class="card-text">{{ stats.action_levels.description|default:"niveaux d’action (local, national, régional)" }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="about-cta">
+            <h2>{% trans "Rejoignez-nous pour un avenir plus juste et durable" %}</h2>
+            <div class="cta-group">
+                <a href="{% url 'register' %}" class="cta-btn primary large">
+                    {% trans "Devenir membre" %}
+                </a>
+                <a href="{% url 'contact' %}" class="cta-btn secondary large">
+                    {% trans "Nous contacter" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
